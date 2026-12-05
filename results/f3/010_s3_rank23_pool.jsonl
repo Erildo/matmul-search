@@ -1,0 +1,5 @@
+{"class_key": "6d3e7c521bfd4177", "file": "results/f3/010_local_3x3x3_rank23_6d3e7c521bfd4177.json", "how": "lns from eebc48753638175a freeing slots [0, 4, 5] seed 130004", "s3_split": [1, 5, 0, 2], "rank": 23}
+{"class_key": "fa7153efdb949121", "file": "results/f3/010_local_3x3x3_rank23_fa7153efdb949121.json", "how": "lns from eebc48753638175a freeing slots [0, 3, 6, 7] seed 130012", "s3_split": [1, 5, 0, 2], "rank": 23}
+{"class_key": "c4e9a59402364eb3", "file": "results/f3/010_3x3x3_rank23_s3_laderman.json", "how": "Laderman in S3 form (theory stream)", "s3_split": [1, 4, 1, 3], "rank": 23}
+{"class_key": "45c4fc24a46604f9", "file": "results/f3/010C_3x3x3_rank23_c_1502_r1_calib1_s120001.json", "how": "cubes calibration r1", "s3_split": [1, 5, 0, 2], "rank": 23}
+{"class_key": "96dc93c9112ca072", "file": "results/f3/010C_3x3x3_rank23_c_1502_r1_w_pin_calib114_s120001.json", "how": "cubes calibration r1+w+pin", "s3_split": [1, 5, 0, 2], "rank": 23}

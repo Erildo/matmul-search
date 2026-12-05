@@ -2,6 +2,12 @@
 
 Newest first. One entry per working session: what we did, and where to pick up.
 
+## 2026-12-05: attempt 010 resumed, then stopped on request
+
+- Local theorems: fa7153ef is complete at k = 5 (669/669); Laderman is complete at k = 7 (172/172) and at 754/806 for k = 6. Every result is UNSAT with a verified proof.
+- The 3 open (1,5,0,1) cubes that ran still time out at 600 s. The closed cubes are exactly those where the size-6 base has no rank-one factor.
+- **Pick up here:** "Where to pick up (updated)" at the end of attempts/010-s3-f3.md.
+
 ## 2026-11-23: attempt 010, S3-invariant F3 schemes, stage A
 
 - Stage 0: S3 encoder (σ plus transpose τ), the 006 scheme in S3 form, tests. For 3x3 the S3 is unique up to equivalence; 2x2 has two.

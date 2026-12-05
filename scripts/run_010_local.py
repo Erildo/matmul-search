@@ -172,6 +172,18 @@ def thm_one(key, frozen_idx, sp, cap, seed, check_cap=1200):
     print(json.dumps(res), flush=True)
 
 
+def closed_instances():
+    """(source, k, frozen slots, free split) of every thm instance already UNSAT with a VERIFIED proof (resume)."""
+    out = set()
+    for line in RUNS.read_text().splitlines():
+        if '"mode": "thm"' not in line:
+            continue
+        r = json.loads(line)["result"]
+        if r.get("mode") == "thm" and r.get("status") == "UNSAT" and r.get("drat_trim") == "VERIFIED":
+            out.add((r["source"], r["k"], tuple(r["frozen_slots"]), tuple(r["free_split"])))
+    return out
+
+
 def thm(key, k, cap, cpu_limit, check_cap=600):
     pool = load_pool()
     p = next(q for q in pool if q["class_key"].startswith(key))
@@ -185,8 +197,12 @@ def thm(key, k, cap, cpu_limit, check_cap=600):
             continue
         for sp in splits_of_rank(r):
             jobs.append((F, sp))
+    closed = closed_instances()
+    n_all = len(jobs)
+    jobs = [(F, sp) for F, sp in jobs if (p["class_key"], k, tuple(F), tuple(sp)) not in closed]
     print(json.dumps(dict(mode="thm-plan", source=p["class_key"], k=k, slots=[ty for ty, _ in items],
-                          subsets=len({F for F, _ in jobs}), instances=len(jobs))), flush=True)
+                          subsets=len({F for F, _ in jobs}), instances=n_all, already_closed=n_all - len(jobs))),
+          flush=True)
     used = 0.0
 
     def job(F, sp):
@@ -226,7 +242,8 @@ def thm(key, k, cap, cpu_limit, check_cap=600):
                     print(json.dumps(dict(STOP="rank-22 S3 scheme found", file=str(dst))), flush=True)
                     raise SystemExit("rank 22 found")
     print(json.dumps(dict(mode="thm-summary", source=p["class_key"], k=k, instances=len(jobs), tally=tally,
-                          cpu=round(used, 1), complete=sum(tally.values()) == len(jobs))), flush=True)
+                          cpu=round(used, 1), already_closed=n_all - len(jobs),
+                          complete=sum(tally.values()) == len(jobs))), flush=True)
 
 
 if __name__ == "__main__":
